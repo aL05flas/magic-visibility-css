@@ -34,7 +34,10 @@ Zenodo бесплатен, без модерации, принимает ~10 м�
 | Файл | Роль |
 |---|---|
 | `README.md`, `CLAIMS.md` (C1–C52), `HANDOFF.md` | реестр фактов и состояние проекта |
-| `REPORT_ROUND30.md` … `REPORT_ROUND34.md` | отчёты раундов |
+| `INSTALL.md` | как запускать зонды: команды, тайминги, smoke-тесты, ожидаемые числа |
+| `REPRODUCIBILITY.md` | карта: какой claim (C1–C52) чем проверяется в этом репозитории |
+| `REPORT_ROUND5.md` … `REPORT_ROUND34.md` | отчёты всех раундов (5–34), на них ссылается CLAIMS.md |
+| `probe30.rerun.log` … `probe34.rerun.log` | независимые перепрогоны из этого чекаута — все заявленные числа воспроизведены |
 | `LICENSE` | лицензия (создать — см. §3) |
 
 Не загружать: промежуточные файлы (`xx*_part.lean`, `xx*_slim.lean`, `micro_probe*`),
@@ -55,9 +58,19 @@ Zenodo бесплатен, без модерации, принимает ~10 м�
 - **Publication date:** дата подачи. **Language:** en (основной файл), ru (рабочая версия).
 - **License:** CC-BY-4.0 (текст + данные; для кода допустима та же CC-BY-4.0 либо MIT —
   Zenodo разрешает одну лицензию на депозит, поэтому проще CC-BY-4.0 на всё).
-- **Related identifiers:** → is supplemented by this upload / is derived from:
-  `https://github.com/aL05flas/magic-visibility-css` (публикационный репозиторий;
-  рабочая история — `https://github.com/aL05flas/magic-css`).
+- **Related identifiers:**
+  - `https://github.com/aL05flas/magic-visibility-css` — relation **isSupplementTo / is derived from** (публикационный
+    репозиторий; рабочая история — `https://github.com/aL05flas/magic-css`);
+  - работы, на которые ссылается §7.1 препринта, — relation **references** (все проверены):
+    `arXiv:quant-ph/0602001` (Gross, J. Math. Phys. 47, 122107);
+    `10.1088/1367-2630/14/11/113011`; `10.1088/1367-2630/16/1/013009` (Veitch et al., NJP);
+    `10.22331/q-2019-04-08-132` (Heinrich–Gross, Quantum 3, 132);
+    `10.1038/nature13460` (Howard et al., Nature 510, 351);
+    `10.1103/PhysRevX.5.021003` (Raussendorf et al., rebits);
+    `arXiv:1910.09333` и `arXiv:2001.04887` (Rengaswamy et al.);
+    `10.22331/q-2022-09-08-802` (Hu et al., diagonal-gate channels);
+    `10.1103/PhysRevA.86.052329` (Bravyi–Haah);
+    `arXiv:2602.22330` (weak membership hardness).
 - **Funding:** пусто (нет гранта).
 - **Notes:** строка о сотрудничестве с ИИ — та же, что в сноске статьи: «Formalization,
   proofs and numerical experiments were carried out in collaboration with the GLM 5.3
@@ -104,3 +117,26 @@ Zenodo бесплатен, без модерации, принимает ~10 м�
   MCP-коннектор axiommath_1d89 (lean-4.36.0): okay true, 0 ошибок;
 - документы согласованы: PREPRINT.md / PREPRINT_EN.md / main.tex / CLAIMS.md (C1–C52) /
   README.md / HANDOFF.md / modules/MANIFEST.md.
+
+## 7. Обновление уже опубликованного депозита
+
+Опубликованный Zenodo-депозит нельзя править на месте (DOI неизменен) — новая
+состояние оформляется новой версией:
+
+1. Открыть депозит на zenodo.org → **«New version»**.
+2. Заменить/дозагрузить изменившиеся файлы (см. чеклист §1; изменённые:
+   `PREPRINT_EN.pdf`, `PREPRINT_EN.md`, `PREPRINT.md`, `publication/main.tex`,
+   `README.md`, `CLAIMS.md`, `HANDOFF.md`; новые: `INSTALL.md`,
+   `REPRODUCIBILITY.md`, отчёты раундов 5–29, `*.rerun.log`).
+3. Обновить метаданные (Related identifiers — §2, Description — Abstract из
+   `PREPRINT_EN.md`), в поле **Version** указать `v1.0` (или `1.0.1` при
+   точечных правках), Publication date — дату новой версии.
+4. Сохранить → **Publish**: концепт-DOI остаётся тем же, версия получает свой
+   DOI вида `10.5281/zenodo.YYYYYYY`; обе версии доступны по концепт-DOI.
+5. Если депозит ещё не опубликован (черновик) — просто править поля и файлы
+   черновика, затем Publish.
+
+Альтернатива (рекомендуется на будущее): включить GitHub-интеграцию
+(zenodo.org → GitHub → включить `aL05flas/magic-visibility-css`) и создать
+GitHub release — тег `v1.0` уже есть; каждая release автоматически получает
+свой DOI со снапшотом репозитория и обновляется без ручной перезаливки.
