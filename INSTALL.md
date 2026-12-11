@@ -83,9 +83,9 @@ nohup python3 -u probe30.py > probe30.mine.log 2>&1 &
 ## Структура
 
 - `probe30–34.py` — зонды раундов 30–34; их зависимости — `css_core.py`,
-  `real_codes.py`, `sweep5.py`, `conj6_e2b/e2c/h1.py`, `conj7_wigner.py`,
-  `conj8_gate.py`, `conj10_wigner.py`, `conj11_pauli.py`,
-  `conj13_wigner.py`, `conj15_context.py` (все в корне).
+  `real_codes.py`, `sweep5.py`, `conj6_e2b.py`, `conj6_e2c.py`,
+  `conj6_h1.py`, `conj7_wigner.py`, `conj8_gate.py`, `conj10_wigner.py`,
+  `conj11_pauli.py`, `conj13_wigner.py`, `conj15_context.py` (все в корне).
 - `*.log` — закоммиченные эталонные прогоны; `*.rerun.log` —
   воспроизводительные прогоны этой сессии (эталонные логи не
   перезаписываются).

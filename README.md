@@ -43,7 +43,11 @@ no `sorry`):
 | `css_core.py`, `real_codes.py` | core (criterion, Δ_A, GF(2)) and codes (Steane, Shor, BCH, Golay, iceberg, [[2,1]]) |
 | `probe30…probe34` (`.py`/`.log`) | numerical protocols: battery of measures, real-code acceptance, scaling (n = 32/48/64), quantum bridge / hidden magic, Python↔Lean seam — all with logs, 0 violations of claimed statements |
 | `REPORT_ROUND30.md` … `REPORT_ROUND34.md` | round reports |
+| `REPORT_ROUND5.md` … `REPORT_ROUND29.md` | round reports 5–29 (cited by the fact registry) |
 | `CLAIMS.md`, `HANDOFF.md` | fact registry (C1–C52) and project state |
+| `INSTALL.md` | how to run the numerical probes: commands, per-part runtimes, smoke tests, expected numbers |
+| `REPRODUCIBILITY.md` | map: which claim (C1–C52) is verified by what in this repository (probe / log / report / hands / Lean part) |
+| `*.rerun.log` | independent re-runs of probe30/31/33/34 performed from this checkout; all claimed numbers reproduced (see `INSTALL.md`) |
 | `ZENODO.md` | Zenodo deposit checklist, metadata and step-by-step submission guide |
 | `LICENSE` | CC BY 4.0 |
 
@@ -53,7 +57,8 @@ no `sorry`):
   `deps.py` + AXLE/MCP, environment `lean-4.36.0`) — expected `okay: True`,
   0 errors/warnings/info, no `sorry`.
 - **Numerics**: `python3 probe30.py` … `python3 probe34.py` (numpy; see
-  `REPORT_ROUND*.md` for runtimes) — expected 0 violations of claimed statements;
+  `INSTALL.md` for commands, per-part runtimes, smoke tests and expected
+  numbers) — expected 0 violations of claimed statements;
   reference logs are committed (`.log`).
 - **PDF**: `python3 gen_pdf.py` rebuilds `PREPRINT_EN.pdf` from `PREPRINT_EN.md`.
 
