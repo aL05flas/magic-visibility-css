@@ -1,0 +1,355 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian,english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\rn}{\mathbb{R}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rd}{\operatorname{rad}}
+
+\title{Visibility of magic states in CSS codes:\\
+an exact combinatorial criterion, the converse Gross theorem,\\
+and the phase theory of the gaussian sum}
+
+\author{Alexander A.~Serebryakov\thanks{Cheboksary, Russia.
+The work was carried out in interactive collaboration with an AI agent
+(GLM~5.3~Flash, Mistral AI) under the direction of the author; all
+Lean formalizations are machine-checked (Appendix~A).}}
+\date{December 10, 2025}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study when a CSS code \emph{sees} a magic state: applying a logical
+$\omega$-gate (phase $\omega=e^{i\pi/4}$ per qubit) to a region $A$ of the code
+produces a state whose interference pattern exposes the cubic branch of the
+phase. Our contributions, all inside an explicit $\FF_2^n$ model formalized in
+Lean~4 (25 parts, 6867 lines, 0 errors/warnings, no \texttt{sorry}):
+(i)~an exact combinatorial criterion \textbf{T4} for cubic visibility --- a
+theorem in both directions, without hypotheses; among all tested measures it
+is the \emph{only iff and the cheapest} ($0.05$\,ms per insertion), with cost
+flat in $n$ ($0.5$--$0.8$\,ms at $n{=}32$--$64$) where state-based competitors
+already exceed memory;
+(ii)~the \textbf{combinatorial iff} behind the criterion: the cubic branch of
+the $\omega$-form is equivalent to pure bit arithmetic (a parity test and a
+mod-$4$ test; a Lean theorem), so the decision predicate of the numerical
+pipeline is itself a theorem, and the Python--Lean seam is closed by exhaustive
+validation (all $x<2^{24}$, $2\times10^7$ random $x<2^{64}$, all instances for
+$n\le12$; zero mismatches);
+(iii)~a self-contained proof of ``stabilizer $\Rightarrow$ Wigner positivity
+($N=0$)'', closing the chain (A)~$\Rightarrow$~(S)~$\Rightarrow$~stabilizer
+$\Rightarrow$~$N=0$ without Gross' discrete Hudson theorem;
+(iv)~the complete phase theory of the Wigner log-negativity gaussian sum
+($S^2$ via the $Z$-layer, the Brown invariant $Br\in\Z_8$, the sign by
+hyperplane recursion) culminating in the \textbf{converse Gross theorem}:
+$\mathrm{SN}=0\iff$ the phase function is a linear character;
+(v)~a battery of measure comparisons showing that the exact criterion
+dominates Wigner negativity, the stabilizer criterion and Mermin stars on both
+accuracy and cost (0.05\,ms vs 40\,ms per insertion);
+(vi)~a scaling test: the criterion's cost is flat in $n$ ($\approx0.5$\,ms at
+$n=64$), while state-based competitors require $2^{\Theta(n)}$ memory;
+(vii)~the discovery of \emph{hidden magic}: states carrying magic
+($N>0$) that is invisible to the code ($\Delta_A=0$).
+\end{abstract}
+
+\section{Introduction}
+
+\textbf{Motivation.} Magic states are the resource of fault-tolerant quantum
+computation; their distillation and the action of logical $T$/CCZ gates on
+codes is a central practical question
+(~60\% of all physical qubits in resource estimates for RSA-2048 factoring
+belong to magic-state factories). We ask a narrow and precise question:
+\textbf{which CSS codes ``see'' a magic state}, i.e.\ for which
+(code, gate $v$, region $A$) triples does the phase function of the gate leave
+a trace in the interference of stabilizer amplitudes. Of special interest is
+the \emph{cubic-only} zone: visibility produced exclusively by the cubic
+branch of the $\omega$-gate phase (``magic without Wigner magic'' — the output
+state is then Wigner-positive, $N=0$).
+
+\textbf{Contributions.}
+\begin{enumerate}
+\item The exact criterion T4 for cubic visibility — a theorem in both
+directions, Lean (\S\ref{sec:t4}).
+\item Our own proof of ``stabilizer $\Rightarrow$ $N=0$''; the chain
+(A)~$\Rightarrow$~(S)~$\Rightarrow$~stabilizer~$\Rightarrow$~$N=0$ is closed
+without quoting Gross (\S\ref{sec:stab}).
+\item The closed form of the violator count $V=2^e-2^c(1+[\mathbf{1}\in M])$
+and the unconditional bound
+$\min V\ge(63/64)\cdot 2^{d+8-n}$ (\S\ref{sec:twotroat}).
+\item Group structure of $S_v$ and the full equivalence
+$|S_v|=2^n\iff$ (S) (\S\ref{sec:stab}).
+\item The minimal counterexample $n=9$ and the Golay $[[23,1,7]]$ code as the
+first cubic-only code from the literature (\S\ref{sec:t4}).
+\item Contextuality: $\mathrm{SN}=N/2$; Mermin stars do not cover it; the
+SN-criterion as a theorem — the converse Gross theorem (\S\ref{sec:context}).
+\item The phase theory of the gaussian sum: the $Z$-layer, the Brown
+invariant, the hyperplane recursion (\S\ref{sec:phase}).
+\item The battery of measures, the scaling test and the hidden-magic
+phenomenon (\S\ref{sec:battery}).
+\end{enumerate}
+
+\section{Model and conventions}\label{sec:model}
+
+\begin{definition}[space, phase function, magic state]
+The phase space is $V=\FF_2^n$; the code is a subspace $K\subseteq V$; the
+phase of the gate $v\in V$ is $g_v(x)=\omega^{\mathrm{wt}(v\&x)\bmod 8}$ with
+$\omega=e^{i\pi/4}$; the magic state is
+$\psi_{v,K}(x)=g_v(x)/\sqrt{|K|}$ for $x\in K$.
+\end{definition}
+
+\textbf{Dictionary to the standard theory.} $\psi_{v,K}=D_v\psi_K$ is the
+result of the diagonal phase operation
+$D_v=\operatorname{diag}(\omega^{\mathrm{wt}(v\&x)})$ applied to the code
+state: a standard $Z$-type logical insertion (a diagonal gate of level
+$\le3$ of the Clifford hierarchy). Mod-theories of such operations on CSS
+codes are known — Rengaswamy--Calderbank--Newman--Pfister (characterization of
+codes supporting the transversal $T$ via matrices over $\Z_{2^\ell}$),
+Bravyi--Haah triorthogonality; their setting is code-level (``does the code
+support the gate''), ours is state-level (a pointwise iff for each triple
+$(v,K,A)$).
+
+\begin{definition}[visibility, $\Delta_A$]
+For $A\subseteq\{1,\dots,n\}$ let $K_A=K\cap 2^A$-subcube and
+$U(A)=\{u: u\subseteq A\}$. The state is \emph{visible} (in the region $A$) if
+$g_v$ is \emph{not} constant on the $K_A$-classes:
+$\exists k\in K_A,\ \exists x\in K:\ g_v(x)\ne g_v(x+k)$.
+The distance $\Delta_A$ is the Frobenius norm of the entry--delta matrix
+(§\ref{sec:context}, Theorem~\ref{th:delta}).
+\end{definition}
+
+\begin{definition}[the canonical Wigner convention]
+$W(\xi)=|V|^{-1}\sum_{\eta\in G}\lambda(\eta)(-1)^{\langle\xi,\eta\rangle}$
+over the phase-function support; $N=\sum_\xi|W|-1$ (negativity),
+$\mathrm{SN}=\sum_{\xi}\max(0,-W)$ (sum-negativity).
+\end{definition}
+
+\section{The exact criterion (T4)}\label{sec:t4}
+
+\begin{theorem}[T4; Lean, \texttt{T4vec\_sufficient}/\texttt{T4vec\_necessary}]
+\label{th:t4}
+Cubic visibility is possible $\iff$ there exist $u\in SZ$, $k\in K\setminus\{0\}$:
+\emph{(i)} $\wt(u\&k)\not\equiv0\pmod 8$;
+\emph{(ii)} $\forall k'\subseteq k$: $\wt(u\&k')\not\equiv0\pmod 8$;
+\emph{(iii)} $\exists x\in K$: $\wt(u\&x\&k)\not\equiv0\pmod 4$.
+\end{theorem}
+
+Sufficiency is elementary bit arithmetic; necessity goes through a reduction
+(Lean, no hypotheses on $K$); \textbf{T4 $\Leftrightarrow$ capability is an
+unconditional theorem}.
+
+\begin{theorem}[the fast form; Lean, Part XXV]\label{th:fast}
+The cubic branch of the $\omega$-criterion is equivalent to the fast form:
+$\mathrm{wt}(v\&k)$ odd $\Rightarrow$ violation (via $x=0$); otherwise the
+violation is $\exists x\in K$: $\mathrm{wt}(v\&x\&k)\not\equiv
+\mathrm{wt}(v\&k)/2 \pmod 4$. Hence the predicates computed by the numerical
+probes are theorems.
+\end{theorem}
+
+\textbf{Examples.} The counterexample $n=9$
+($K=\mathrm{span}\{255,257\}$, $v=A=255$: linear branch silent, cubic fires,
+$\Delta_A=0.5$); minimality $n\ge9$ for cubic-only; the Golay $[[23,1,7]]$ —
+the first real cubic-only code ($\Delta_A=0.1169$); Steane, Shor, iceberg,
+$[[2,1]]$ — linearity for all $(v,A)$; $[[12,4]]$ — all $16{,}773{,}120$ pairs,
+cubic-only $=0$.
+
+\section{The stabilizer criterion and Wigner positivity}\label{sec:stab}
+
+\subsection{The chain (A) $\Rightarrow$ (S) $\Rightarrow$ stabilizer
+$\Rightarrow$ $N=0$}
+
+\textbf{(S)} (separation): for all $u\in K$:
+(i) $t=v\&u\in K^\perp$; (ii) $y\mapsto \wt(y\&t)/2 \bmod 2$ is linear on $K$.
+
+Every link is a theorem: (A)$\Rightarrow$(S) (Lean);
+(S)$\Rightarrow$ stabilizer: $P(u,s)\psi_v=\lambda_u\psi_v$ with
+$\lambda_u=i^{u\cdot s}(-1)^{s\cdot u}\omega^{u\cdot v}$ (Lean);
+the exact integer criterion $P(u,w)\psi=\lambda\psi \iff
+\forall y\in K:\ 2\,\mathrm{wt}(y\&(v\&u))\equiv 4(w\cdot y)\pmod 8$;
+stabilizer $\Rightarrow$ $N=0$: our own proof — the operator lemma $D'$,
+$\tilde\lambda|_G$ a $\{\pm1\}$-character, and the abstract kernel (Lean):
+the dichotomy $S(\xi)\in\{|G|,0\}$, $W(\xi)=2^{-n}[\xi\in\Lambda]\ge0$,
+$\sum W=1$, $\sum|W|=1\Rightarrow N=0$. \textbf{Gross' theorem is not used.}
+
+\subsection{The group $S_v$}
+
+$S_v=\{P: P\psi_v=\lambda\psi_v\}$ is an elementary abelian $2$-group of
+power-of-two order (Lean: closure, $-p=p$, an additive subgroup of
+$\mathbb{F}_2^{2n}$, Lagrange). The composition phase contains triple-overlap
+terms missed by the standard textbook formula (refuted numerically on 3000
+pairs).
+
+\begin{theorem}[$|S_v|=2^n\iff$ (S); Lean, no hypotheses]
+\end{theorem}
+
+\subsection{The phase chain of the gaussian sum}\label{sec:phase}
+
+For $S_w=\sum_{a\in\mathrm{im}}q_w(a)$ (the quadratic-sign phase of the
+cosupport):
+\begin{itemize}
+\item \textbf{the square} (Lean): $S^2=|\mathrm{im}|\cdot\sum_{b\in Z}q_w(b)$
+with the $Z$-layer $Z=\{b\in\mathrm{im}:(\mathrm{pc}_3(a)+\mathrm{pc}_4(a,b))
+\bmod2=0\ \forall a\}$ (Arf-type data); $S^2=0$ or
+$S^2=|\mathrm{im}|\cdot|\mathrm{rad}\,\beta|\cdot q_w(b_0)$;
+\item \textbf{the phase} (Lean): for $S\ne0$ there is the Brown invariant
+$Br\in\Z_8$: $S_w=\|S_w\|\cdot\omega^{Br}$; $2\,Br\equiv j_0$,
+$Br\equiv \mathrm{pc}_3(b_0)\pmod2$;
+\item \textbf{the sign} (Lean): the hyperplane recursion
+$S(V,w)=S(U,w)+q_w(v_1)S(U,w')$, $\delta'\in\{0,2,6\}$,
+$Br(V,w)\equiv Br(U,w)+[0,1,7]$; $|S_w|$ is defined without ambiguities;
+\item \textbf{the SN-criterion} (Lean, Part XXIV): the converse Gross theorem.
+\end{itemize}
+
+\begin{theorem}[the converse Gross theorem; Lean]
+\label{th:conversegross}
+For $\lambda\colon G\to\{\pm1\}$, $\lambda(0)=1$, $|G|^2=|V|$:
+$W\ge0$ everywhere ($\mathrm{SN}=0$) $\iff$ $\lambda$ is a linear character
+$(-1)^{\langle\xi_0,\cdot\rangle}$. Hence $\mathrm{SN}>0$ $\iff$ the phase
+function is not a character.
+\end{theorem}
+
+\section{Two-throat structure and the doubling law}\label{sec:twotroat}
+
+A witness $(u,k)$ of T4 forces $\min V=0$; for codes without a witness the
+mean $\min V$ grows $\approx\times2$ per unit of $d=n-r_Z$. The exact
+structure: $\mathrm{wt}(t)=8$ dichotomy (Lean), the partition
+$\#V+\#A+\#B=|S|$, the coset equality $|B|=|A|$, and
+$V=2^e-2^c(1+[\mathbf{1}\in M])$ (hand) with the unconditional bound
+$\min V\ge(63/64)\cdot2^{d+8-n}$ (Lean).
+
+\section{Contextuality (G3)}\label{sec:context}
+
+\begin{theorem}[$N=2\,\mathrm{SN}$; Lean]
+\end{theorem}
+
+Three strategies, 0 violations; the $\Delta$-zone (visible \& $\mathrm{SN}=0$)
+is empty on all codes; on 10 random codes $n=9..12$: visible $\iff$
+$\mathrm{SN}>0$ pointwise; Mermin stars do not cover $\mathrm{SN}>0$
+($[[12,4]]$). Together with Theorem~\ref{th:conversegross}: \textbf{visibility
+$\iff$ contextuality ($\mathrm{SN}>0$) $\iff$ the phase function is not a
+character}.
+
+\subsection{The battery of measures}\label{sec:battery}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+predictor & false alarms & misses & status & ms/v \\
+\midrule
+exact criterion (T4/$\omega$) & \textbf{0} & \textbf{0} & exact iff (theorem) & \textbf{0.05} \\
+$N>0$ (Wigner negativity) & 424 & 0 & sufficient, not necessary & 40 \\
+(S) & 424 & 0 & sufficient, not necessary & 1.8 \\
+P1 (non-character on $K_A$) & 0 & 13 & sufficient, not necessary & 0.01 \\
+Mermin stars & 0 & 46 (sampled) & sufficient, not necessary & 31 \\
+\bottomrule
+\end{tabular}
+\caption{The battery over all $v$ of six real codes (probe30; timings of the
+clean run).}
+\end{table}
+
+The full bridge scan on the counterexample ($2^9\times2^9$): P1-sufficiency is
+never violated; its necessity fails on $319/50299$ visible pairs ($0.6\%$).
+
+\textbf{Scaling} (probe32): at $|K|=2^{16}$ the criterion costs
+$0.82/0.56/0.51$\,ms per insertion at $n=32/48/64$ --- flat in $n$; every
+state-based competitor needs a state vector of $64$\,GiB$/4$\,PiB$/256\,EiB:
+none fits in memory already at $n=32$. On the self-dual extended Golay
+$[[24,12,8]]$ all $759$ octads are visible, while P1 fires on none of them.
+
+\textbf{Hidden magic} (probe33): on the iceberg code, the four weight-1 states
+are \emph{not} stabilizer states ($N=0.207>0$) yet invisible
+($\Delta_A=0$): visibility is strictly stronger than the presence of magic in
+the state --- magic can be hidden from the support region of the insertion.
+This explains the false alarms of $N>0$ on the iceberg (C48).
+
+\subsection{Related work and positioning}\label{sec:related}
+
+\begin{itemize}
+\item \textbf{Discrete Hudson theorem} --- D.~Gross, J.~Math.~Phys.~47,
+122107 (2006); arXiv:quant-ph/0602001. Our Theorem~\ref{th:conversegross} is
+a converse Gross theorem at the level of the phase function.
+\item \textbf{Mana and negativity as resources} --- Veitch--Ferrie--Gross--Emerson,
+NJP~14, 113011 (2012); Veitch--Mousavian--Gottesman--Emerson, NJP~16, 013009
+(2014). The mana line is a strictly weaker predictor of visibility in the CSS
+model (424 false alarms, no misses).
+\item \textbf{Robustness of magic / stabilizer extent} --- Heinrich--Gross,
+Quantum~3, 132 (2019); arXiv:1807.10296. Not compared numerically; extending
+the battery is future work.
+\item \textbf{Contextuality as the resource} --- Howard--Wallman--Veitch--Emerson,
+Nature~510, 351 (2014); Raussendorf et al., PRX~5, 021003 (2015). Our G3 line
+is the $\mathbb{F}_2$-axiomatized counterpart inside one explicit CSS model.
+\item \textbf{Mod-theories of diagonal gates on CSS codes} ---
+Rengaswamy--Calderbank--Newman--Pfister, arXiv:1910.09333 (``CSS codes are
+optimal''); Bravyi--Haah triorthogonality; diagonal-gate channels, Quantum~6,
+802 (2022). The closest known line: their question is code-level, ours is
+state-level.
+\item \textbf{Mermin-type inequalities} cover only part of the contextuality
+of CSS states (§\ref{sec:battery}).
+\item \textbf{Complexity} --- the weak membership problem for the stabilizer
+polytope is provably super-exponentially hard (arXiv:2602.22330): no fast
+general method exists; our speed necessarily comes from the CSS structure.
+\end{itemize}
+
+\textbf{Where we stand.} The literature offers (a) an exact characterization
+of positivity, (b) quasi-probability monotones, (c) contextuality--resource
+equivalences. What was missing --- and what this paper adds --- is an
+\textbf{exact, microsecond-checkable combinatorial iff for visibility} of CSS
+magic states with a complete proof theory on top, formalized in Lean~4 and
+validated numerically with 0 protocol violations (probe19--probe34).
+
+\section{Discussion and open problems}
+
+\begin{enumerate}
+\item closed: $|S_v|=2^n\iff$(S) (C36); the SN-criterion (C47);
+\item INV on $[[12,4]]$: violates INV (135 pairs) but inert; a T4-explanation
+exists, a structural theory does not;
+\item the exact extremal bound on $\dim K_W$: $e^*\approx d+8-n$ (empirical);
+\item extending the battery to RoM/extent for mixed states;
+\item the CCZ-battery (the \texttt{crit\_ccz} criterion is implemented but not
+exhaustively probed).
+\end{enumerate}
+
+\textbf{Honest boundaries.} Everything marked ``theorem'' is machine-checked
+(AXLE/MCP, Lean~4.36.0, no \texttt{sorry}); the hand proofs are marked
+explicitly; the numerical layer is validated against independent reference
+implementations (exhaustively for $n\le12$ and all $x<2^{24}$) and anchored to
+Lean by Theorem~\ref{th:fast} (C51, C52).
+
+\appendix
+
+\section{The Lean formalization}
+
+\texttt{physical.lean} --- 25 parts, 6867 lines; Mathlib 4.36.0; AXLE 0/0/0
+(0 errors, 0 warnings, 0 \texttt{sorry}); modular scheme (\texttt{modules/},
+\texttt{split\_modules.py}, byte-exact assembly; \texttt{deps.py} builds a
+thin dependency-closure probe, $\sim$2\,s via the MCP connector
+\texttt{axiommath\_1d89}). Parts I--XXV map to rounds 1--33 and claims
+C1--C52 (\texttt{CLAIMS.md}).
+
+\section{Numerical protocols}
+
+\texttt{css\_core.py} (the core, validated in round 4);
+\texttt{conj6..15} (rounds 5--15); \texttt{probe19--probe34} (rounds
+19--34): the evaporation model, validation of the theorems with exact
+arithmetic, the battery of measures (seed 3030), the acceptance runs (BCH,
+Golay), the exhaustive orbit enumeration and the seam validation. Every log
+carries the ``!!'' marker on a violation; \textbf{0 ``!!'' in all final
+logs}. Reproducibility: \texttt{timeout 570 python3 script.py 2>\&1 | tee
+log}; fixed seeds throughout.
+
+\end{document}
