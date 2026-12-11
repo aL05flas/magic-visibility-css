@@ -7,7 +7,7 @@ the GLM 5.3 Flash large language model (Mistral AI); the author formulated the p
 directed the research and verified the results. Following arXiv policy, AI systems are
 not listed as authors.*
 
-**DOI:** *(to be assigned — Zenodo deposit, see `ZENODO.md`)*
+**DOI:** *https://doi.org/10.5281/zenodo.25079548*
 **Working repository:** [aL05flas/magic-css](https://github.com/aL05flas/magic-css)
 
 ## Abstract
