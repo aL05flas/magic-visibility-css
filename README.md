@@ -34,7 +34,7 @@ no `sorry`):
 
 | Path | What it is |
 |---|---|
-| `PREPRINT_EN.pdf` | the article (English, 11 pp.) |
+| `PREPRINT_EN.pdf` | the article (English, 12 pp.) |
 | `publication/main.tex` | LaTeX source (compile with pdfLaTeX; for arXiv/Zenodo) |
 | `PREPRINT_EN.md`, `PREPRINT.md` | Markdown sources (English / Russian), fact registry refs C1–C52 |
 | `physical.lean` | full Lean 4 formalization: 25 parts, 6867 lines, 0 errors, no `sorry` |

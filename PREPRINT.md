@@ -496,6 +496,22 @@ iff для видимости** магических состояний CSS-ко
 
 ---
 
+## Список литературы (References)
+
+1. D. Gross, "Hudson's theorem for finite-dimensional quantum systems", J. Math. Phys. 47, 122107 (2006). https://doi.org/10.1063/1.2393152 (arXiv: https://arxiv.org/abs/quant-ph/0602001)
+2. V. Veitch, C. Ferrie, D. Gross, J. Emerson, "Negative quasi-probability as a resource for quantum computation", New J. Phys. 14, 113011 (2012). https://doi.org/10.1088/1367-2630/14/11/113011
+3. V. Veitch, S. A. H. Mousavian, D. Gottesman, J. Emerson, "The resource theory of stabilizer quantum computation", New J. Phys. 16, 013009 (2014). https://doi.org/10.1088/1367-2630/16/1/013009
+4. M. Heinrich, D. Gross, "Robustness of Magic and Symmetries of the Stabiliser Polytope", Quantum 3, 132 (2019). https://doi.org/10.22331/q-2019-04-08-132 (arXiv: https://arxiv.org/abs/1807.10296)
+5. M. Howard, J. Wallman, V. Veitch, J. Emerson, "Contextuality supplies the 'magic' for quantum computation", Nature 510, 351-355 (2014). https://doi.org/10.1038/nature13460
+6. R. Raussendorf, J. Bermejo-Vega, E. Tyhurst, C. Okay, M. Zurel, "Wigner function negativity and contextuality in quantum computation on rebits", Phys. Rev. X 5, 021003 (2015). https://doi.org/10.1103/PhysRevX.5.021003 (arXiv: https://arxiv.org/abs/1409.5170)
+7. N. Rengaswamy, R. Calderbank, M. Newman, H. D. Pfister, "On Optimality of CSS Codes for Transversal T". https://arxiv.org/abs/1910.09333
+8. N. Rengaswamy, R. Calderbank, M. Newman, H. D. Pfister, "Classical Coding Problem from Transversal T Gates". https://arxiv.org/abs/2001.04887
+9. J. Hu, Q. Liang, N. Rengaswamy, R. Calderbank, "Designing the Quantum Channels Induced by Diagonal Gates", Quantum 6, 802 (2022). https://doi.org/10.22331/q-2022-09-08-802
+10. S. Bravyi, J. Haah, "Magic-state distillation with low overhead", Phys. Rev. A 86, 052329 (2012). https://doi.org/10.1103/PhysRevA.86.052329 (arXiv: https://arxiv.org/abs/1209.2426)
+11. L. Leone, J. Eisert, S. F. E. Oliviero, "The unbearable hardness of deciding about magic". https://arxiv.org/abs/2602.22330
+
+---
+
 ## Appendix A. Lean formalization
 
 `physical.lean` — **6867 строк, 25 частей**, Lean 4.36.0 + Mathlib через AXLE,
