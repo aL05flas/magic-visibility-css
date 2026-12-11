@@ -1,0 +1,45 @@
+okay: True
+INFO: -:5677:6-5677:17: info: case inr
+m r : ℕ
+v : Fin (m + r) → ZMod 2
+K : Submodule (ZMod 2) (Fin (m + r) → ZMod 2)
+u v₁ : Fin r → ZMod 2
+i₀ : Fin r
+hv₁ : v₁ ∈ RadImFin K
+h1 : v₁ i₀ = 1
+Kp : Submodule (ZMod 2) (Fin (m + r) → ZMod 2) := K ⊓ coordKer (Fin.natAdd m i₀)
+hKp : Kp = K ⊓ coordKer (Fin.natAdd m i₀)
+U : Finset (Fin r → ZMod 2) := RadImFin Kp
+hU : U = RadImFin Kp
+R : Finset (Fin r → ZMod 2) := radBetaFin v K u
+hR : R = radBetaFin v K u
+Rp : Finset (Fin r → ZMod 2) := radBetaFin v Kp u
+h4 : ∀ x ∈ Rp, pc4 v u x v₁ % 2 = 0
+hRp : Rp = radBetaFin v Kp u
+T1 : Finset (Fin r → ZMod 2) := auxT1 v Kp u v₁
+hT1 : T1 = auxT1 v Kp u v₁
+hUeq : RadImFin Kp = {a ∈ RadImFin K | a i₀ = 0}
+hmemU : ∀ (a : Fin r → ZMod 2), a ∈ U ↔ a ∈ RadImFin K ∧ a i₀ = 0
+hUsub : ∀ a ∈ U, a ∈ RadImFin K
+haddU : ∀ a ∈ U, ∀ b ∈ U, a + b ∈ U
+hRmem : ∀ {x : Fin r → ZMod 2}, x ∈ R ↔ x ∈ RadImFin K ∧ ∀ a ∈ RadImFin K, pc4 v u a x % 2 = 0
+hRpmem : ∀ {x : Fin r → ZMod 2}, x ∈ Rp ↔ x ∈ U ∧ ∀ a ∈ U, pc4 v u a x % 2 = 0
+hsub : Rp ⊆ R
+hmemT1 :
+  ∀ {c : Fin r → ZMod 2},
+    c ∈ T1 ↔ c ∈ U ∧ (∀ a ∈ U, (pc4 v u a c + pc4 v u a v₁) % 2 = 0) ∧ pc4 v u v₁ c % 2 = pc4 v u v₁ v₁ % 2
+c : Fin r → ZMod 2
+hc : c ∈ T1
+hcU : c ∈ U
+hc1 : ∀ a ∈ U, (pc4 v u a c + pc4 v u a v₁) % 2 = 0
+hc2 : pc4 v u v₁ c % 2 = pc4 v u v₁ v₁ % 2
+a : Fin r → ZMod 2
+ha : a ∈ RadImFin K
+h1c : a i₀ = 1
+haU : a + v₁ ∈ U
+hq : pc4 v u a (c + v₁) % 2 = (pc4 v u (a + v₁) c + pc4 v u (a + v₁) v₁ + pc4 v u v₁ c + pc4 v u v₁ v₁) % 2
+haeq : a + v₁ + v₁ = a
+h1' : (pc4 v u (a + v₁) c + pc4 v u (a + v₁) v₁) % 2 = 0
+h2' : pc4 v u v₁ c % 2 = pc4 v u v₁ v₁ % 2
+⊢ pc4 v u a (c + v₁) % 2 = 0
+

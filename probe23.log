@@ -1,0 +1,95 @@
+=== Steane[[7,1,3]] n=7 |K|=2^4 ===
+r= 0 dimD=0 rank=0 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=0/0]
+r= 1 dimD=0 rank=1 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=128/128]
+r= 2 dimD=0 rank=2 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=512/512]
+r= 3 dimD=1 rank=3 pc3lin%= 12.5 stab%= 12.5 (S_R)%= 12.5 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=2000/2000]
+r= 4 dimD=1 rank=4 pc3lin%= 12.5 stab%= 12.5 (S_R)%= 12.5 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=5536/5536]
+r= 5 dimD=2 rank=4 pc3lin%=  3.1 stab%=  3.1 (S_R)%=  3.1 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=18832/18832]
+r= 6 dimD=3 rank=4 pc3lin%=  1.6 stab%=  1.6 (S_R)%=  1.6 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=70320/70320]
+r= 7 dimD=4 rank=4 pc3lin%=  0.8 stab%=  0.8 (S_R)%=  0.8 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=267912/267912]
+--- Steane[[7,1,3]]: порог pc3lin r*=3; контраст (S_R)-fail-but-pc3lin =0; OK
+=== Shor[[9,1,3]] n=9 |K|=2^7 ===
+r= 0 dimD=0 rank=0 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=0/0]
+r= 1 dimD=0 rank=1 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=512/512]
+r= 2 dimD=1 rank=2 pc3lin%= 25.0 stab%= 25.0 (S_R)%= 25.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=2944/2944]
+r= 3 dimD=2 rank=3 pc3lin%= 12.5 stab%= 12.5 (S_R)%= 12.5 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=15360/15360]
+r= 4 dimD=2 rank=4 pc3lin%= 12.5 stab%= 12.5 (S_R)%= 12.5 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=44160/44160]
+r= 5 dimD=3 rank=5 pc3lin%=  3.1 stab%=  3.1 (S_R)%=  3.1 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=162336/162336]
+r= 6 dimD=4 rank=5 pc3lin%=  1.6 stab%=  1.6 (S_R)%=  1.6 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=625120/625120]
+r= 7 dimD=5 rank=6 pc3lin%=  0.8 stab%=  0.8 (S_R)%=  0.8 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=2566664/2566664]
+r= 8 dimD=6 rank=7 pc3lin%=  0.4 stab%=  0.4 (S_R)%=  0.4 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=10567176/10567176]
+r= 9 dimD=7 rank=7 pc3lin%=  0.2 stab%=  0.2 (S_R)%=  0.2 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=42201324/42201324]
+--- Shor[[9,1,3]]: порог pc3lin r*=2; контраст (S_R)-fail-but-pc3lin =0; OK
+=== rand8#0 n=8 |K|=2^4 ===
+r= 0 dimD=0 rank=0 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=0/0]
+r= 1 dimD=0 rank=1 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=256/256]
+r= 2 dimD=0 rank=1 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=768/768]
+r= 3 dimD=1 rank=2 pc3lin%= 25.0 stab%= 25.0 (S_R)%= 25.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=3200/3200]
+r= 4 dimD=1 rank=3 pc3lin%= 25.0 stab%= 25.0 (S_R)%= 25.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=9728/9728]
+r= 5 dimD=2 rank=3 pc3lin%=  6.2 stab%=  6.2 (S_R)%=  6.2 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=32256/32256]
+r= 6 dimD=2 rank=3 pc3lin%=  6.2 stab%=  6.2 (S_R)%=  6.2 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=77312/77312]
+r= 7 dimD=3 rank=4 pc3lin%=  3.1 stab%=  3.1 (S_R)%=  3.1 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=290176/290176]
+r= 8 dimD=4 rank=4 pc3lin%=  1.6 stab%=  1.6 (S_R)%=  1.6 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=1099648/1099648]
+--- rand8#0: порог pc3lin r*=3; контраст (S_R)-fail-but-pc3lin =0; OK
+=== rand8#1 n=8 |K|=2^4 ===
+r= 0 dimD=0 rank=0 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=0/0]
+r= 1 dimD=0 rank=1 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=256/256]
+r= 2 dimD=0 rank=2 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=1024/1024]
+r= 3 dimD=0 rank=3 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=2816/2816]
+r= 4 dimD=1 rank=4 pc3lin%=  6.2 stab%=  6.2 (S_R)%=  6.2 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=9456/9456]
+r= 5 dimD=2 rank=4 pc3lin%=  3.1 stab%=  3.1 (S_R)%=  3.1 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=35376/35376]
+r= 6 dimD=2 rank=4 pc3lin%=  3.1 stab%=  3.1 (S_R)%=  3.1 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=87216/87216]
+r= 7 dimD=3 rank=4 pc3lin%=  0.8 stab%=  0.8 (S_R)%=  0.8 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=276752/276752]
+r= 8 dimD=4 rank=4 pc3lin%=  0.4 stab%=  0.4 (S_R)%=  0.4 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=993488/993488]
+--- rand8#1: порог pc3lin r*=4; контраст (S_R)-fail-but-pc3lin =0; OK
+=== rand8#2 n=8 |K|=2^4 ===
+r= 0 dimD=0 rank=0 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=0/0]
+r= 1 dimD=0 rank=1 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=256/256]
+r= 2 dimD=0 rank=2 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=1024/1024]
+r= 3 dimD=0 rank=2 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=2560/2560]
+r= 4 dimD=1 rank=3 pc3lin%= 25.0 stab%= 25.0 (S_R)%= 12.5 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=9088/9088]
+r= 5 dimD=2 rank=4 pc3lin%= 12.5 stab%= 12.5 (S_R)%=  6.2 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=37888/37888]
+r= 6 dimD=2 rank=4 pc3lin%= 12.5 stab%= 12.5 (S_R)%=  6.2 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=95488/95488]
+r= 7 dimD=3 rank=4 pc3lin%=  3.1 stab%=  3.1 (S_R)%=  0.8 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=307776/307776]
+r= 8 dimD=4 rank=4 pc3lin%=  1.6 stab%=  1.6 (S_R)%=  0.4 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=1117248/1117248]
+--- rand8#2: порог pc3lin r*=4; контраст (S_R)-fail-but-pc3lin =73; OK
+=== rand8#3 n=8 |K|=2^4 ===
+r= 0 dimD=0 rank=0 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=0/0]
+r= 1 dimD=0 rank=0 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=0/0]
+r= 2 dimD=0 rank=1 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=512/512]
+r= 3 dimD=0 rank=2 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=2048/2048]
+r= 4 dimD=1 rank=3 pc3lin%= 25.0 stab%= 25.0 (S_R)%= 25.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=8576/8576]
+r= 5 dimD=1 rank=4 pc3lin%= 25.0 stab%= 25.0 (S_R)%= 25.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=23296/23296]
+r= 6 dimD=2 rank=4 pc3lin%= 12.5 stab%= 12.5 (S_R)%=  6.2 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=80512/80512]
+r= 7 dimD=3 rank=4 pc3lin%=  3.1 stab%=  3.1 (S_R)%=  1.6 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=292416/292416]
+r= 8 dimD=4 rank=4 pc3lin%=  1.6 stab%=  1.6 (S_R)%=  0.8 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=1102272/1102272]
+--- rand8#3: порог pc3lin r*=4; контраст (S_R)-fail-but-pc3lin =22; OK
+=== rand10#0 n=10 |K|=2^5 ===
+r= 0 dimD=0 rank=0 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=0/0]
+r= 1 dimD=0 rank=1 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=128/128]
+r= 2 dimD=0 rank=2 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=512/512]
+r= 3 dimD=0 rank=3 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=1408/1408]
+r= 4 dimD=0 rank=4 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=3328/3328]
+r= 5 dimD=0 rank=4 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=7168/7168]
+r= 6 dimD=1 rank=5 pc3lin%=  7.0 stab%=  7.0 (S_R)%=  1.6 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=22146/22146]
+r= 7 dimD=2 rank=5 pc3lin%=  3.9 stab%=  3.9 (S_R)%=  0.8 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=81382/81382]
+r= 8 dimD=3 rank=5 pc3lin%=  2.3 stab%=  2.3 (S_R)%=  0.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=312894/312894]
+r= 9 dimD=4 rank=5 pc3lin%=  2.3 stab%=  2.3 (S_R)%=  0.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=1211678/1211678]
+r=10 dimD=5 rank=5 pc3lin%=  0.0 stab%=  0.0 (S_R)%=  0.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=4702622/4702622]
+--- rand10#0: порог pc3lin r*=6; контраст (S_R)-fail-but-pc3lin =17; OK
+=== rand10#1 n=10 |K|=2^5 ===
+r= 0 dimD=0 rank=0 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=0/0]
+r= 1 dimD=0 rank=1 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=128/128]
+r= 2 dimD=0 rank=2 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=512/512]
+r= 3 dimD=0 rank=3 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=1408/1408]
+r= 4 dimD=0 rank=4 pc3lin%=100.0 stab%=100.0 (S_R)%=100.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=3328/3328]
+r= 5 dimD=1 rank=4 pc3lin%=  7.0 stab%=  7.0 (S_R)%=  7.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=9986/9986]
+r= 6 dimD=2 rank=5 pc3lin%=  3.9 stab%=  3.9 (S_R)%=  3.9 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=39496/39496]
+r= 7 dimD=2 rank=5 pc3lin%=  3.9 stab%=  3.9 (S_R)%=  3.9 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=98516/98516]
+r= 8 dimD=3 rank=5 pc3lin%=  1.6 stab%=  1.6 (S_R)%=  1.6 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=331132/331132]
+r= 9 dimD=4 rank=5 pc3lin%=  0.8 stab%=  0.8 (S_R)%=  0.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=1237820/1237820]
+r=10 dimD=5 rank=5 pc3lin%=  0.0 stab%=  0.0 (S_R)%=  0.0 [iff-u mism=0 glob mism=0 (S_R)=>pl viol=0 LAW viol=0 zero mech=4759964/4759964]
+--- rand10#1: порог pc3lin r*=5; контраст (S_R)-fail-but-pc3lin =1; OK
+
+ИТОГ: классификация (pc3lin_u vs QuadCrit_u) расхождений: 0; глобально (pc3lin-all vs паттерн): 0; (S_R)=>pc3lin нарушений: 0; контраст (S_R)-fail-but-pc3lin (C37): 113; закон величины нарушений: 0; радикал-не-подгруппа: 0; механизм нуля Θ18.5: 56244478/56244478
+Пороги pc3lin r*: {'Steane': 3, 'Shor': 2, 'rand8#0': 3, 'rand8#1': 4, 'rand8#2': 4, 'rand8#3': 4, 'rand10#0': 6, 'rand10#1': 5}

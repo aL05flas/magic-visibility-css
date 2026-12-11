@@ -1,0 +1,95 @@
+=== Steane[[7,1,3]] n=7 |K|=2^4 ===
+r= 0 |im|=2^0 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 1 |im|=2^1 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 2 |im|=2^2 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 3 |im|=2^3 |D|=2^1 |8 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 4 |im|=2^4 |D|=2^1 |8 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 5 |im|=2^4 |D|=2^2 |23 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 6 |im|=2^4 |D|=2^3 |41 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 7 |im|=2^4 |D|=2^4 |128 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+--- Steane[[7,1,3]]: распределение Br (по (c,w), S!=0): {0: 2193, 1: 1682, 2: 1206, 3: 526, 4: 518, 5: 526, 6: 1206, 7: 1682}
+=== Shor[[9,1,3]] n=9 |K|=2^7 ===
+r= 0 |im|=2^0 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 1 |im|=2^1 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 2 |im|=2^2 |D|=2^1 |4 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 3 |im|=2^3 |D|=2^2 |7 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 4 |im|=2^4 |D|=2^2 |7 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 5 |im|=2^5 |D|=2^3 |28 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 6 |im|=2^5 |D|=2^4 |49 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 7 |im|=2^6 |D|=2^5 |128 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 8 |im|=2^7 |D|=2^6 |241 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 9 |im|=2^7 |D|=2^7 |512 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+--- Shor[[9,1,3]]: распределение Br (по (c,w), S!=0): {0: 13444, 1: 12772, 2: 9853, 3: 7875, 4: 6534, 5: 7875, 6: 9853, 7: 12772}
+=== rand8#0 n=8 |K|=2^4 ===
+r= 0 |im|=2^0 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 1 |im|=2^1 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 2 |im|=2^1 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 3 |im|=2^2 |D|=2^1 |4 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 4 |im|=2^3 |D|=2^1 |4 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 5 |im|=2^3 |D|=2^2 |13 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 6 |im|=2^3 |D|=2^2 |13 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 7 |im|=2^4 |D|=2^3 |25 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 8 |im|=2^4 |D|=2^4 |55 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+--- rand8#0: распределение Br (по (c,w), S!=0): {0: 1988, 1: 1464, 2: 1132, 3: 424, 4: 384, 5: 424, 6: 1132, 7: 1464}
+=== rand8#1 n=8 |K|=2^4 ===
+r= 0 |im|=2^0 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 1 |im|=2^1 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 2 |im|=2^2 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 3 |im|=2^3 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 4 |im|=2^4 |D|=2^1 |16 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 5 |im|=2^4 |D|=2^2 |25 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 6 |im|=2^4 |D|=2^2 |25 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 7 |im|=2^4 |D|=2^3 |85 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 8 |im|=2^4 |D|=2^4 |146 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+--- rand8#1: распределение Br (по (c,w), S!=0): {0: 6445, 1: 4244, 2: 3830, 3: 1342, 4: 1666, 5: 1342, 6: 3830, 7: 4244}
+=== rand8#2 n=8 |K|=2^4 ===
+r= 0 |im|=2^0 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 1 |im|=2^1 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 2 |im|=2^2 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 3 |im|=2^2 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 4 |im|=2^3 |D|=2^1 |8 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 5 |im|=2^4 |D|=2^2 |13 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 6 |im|=2^4 |D|=2^2 |13 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 7 |im|=2^4 |D|=2^3 |128 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 8 |im|=2^4 |D|=2^4 |199 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+--- rand8#2: распределение Br (по (c,w), S!=0): {0: 7001, 1: 5244, 2: 3970, 3: 1552, 4: 1440, 5: 1552, 6: 3970, 7: 5244}
+=== rand8#3 n=8 |K|=2^4 ===
+r= 0 |im|=2^0 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 1 |im|=2^0 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 2 |im|=2^1 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 3 |im|=2^2 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 4 |im|=2^3 |D|=2^1 |4 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 5 |im|=2^4 |D|=2^1 |4 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 6 |im|=2^4 |D|=2^2 |16 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 7 |im|=2^4 |D|=2^3 |64 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 8 |im|=2^4 |D|=2^4 |100 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+--- rand8#3: распределение Br (по (c,w), S!=0): {0: 3467, 1: 2680, 2: 1948, 3: 792, 4: 688, 5: 792, 6: 1948, 7: 2680}
+=== rand10#0 n=10 |K|=2^5 ===
+r= 0 |im|=2^0 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 1 |im|=2^1 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 2 |im|=2^2 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 3 |im|=2^3 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 4 |im|=2^4 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 5 |im|=2^4 |D|=2^1 |16 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 6 |im|=2^5 |D|=2^2 |23 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 7 |im|=2^5 |D|=2^2 |23 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 8 |im|=2^5 |D|=2^3 |86 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 9 |im|=2^5 |D|=2^4 |261 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r=10 |im|=2^5 |D|=2^5 |537 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+--- rand10#0: распределение Br (по (c,w), S!=0): {0: 46741, 1: 39546, 2: 28640, 3: 16572, 4: 12264, 5: 16572, 6: 28640, 7: 39546}
+=== rand10#1 n=10 |K|=2^5 ===
+r= 0 |im|=2^0 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 1 |im|=2^1 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 2 |im|=2^2 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 3 |im|=2^3 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 4 |im|=2^4 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 5 |im|=2^5 |D|=2^0 |1 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 6 |im|=2^5 |D|=2^1 |8 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 7 |im|=2^5 |D|=2^2 |77 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 8 |im|=2^5 |D|=2^3 |125 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r= 9 |im|=2^5 |D|=2^4 |271 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+r=10 |im|=2^5 |D|=2^5 |506 c| [BEXP=0 SQ=0 ARF=0 ZCONST=0 UNIF=0 BW=0]
+--- rand10#1: распределение Br (по (c,w), S!=0): {0: 48852, 1: 46680, 2: 30482, 3: 21286, 4: 13744, 5: 21286, 6: 30482, 7: 46680}
+
+ИТОГ: BEXP (S=m·щ^Br, единственность) нарушений: 0; SQ (2Br=j0 mod 8) нарушений: 0; ARF (Br=pc3(b0) mod 2) нарушений: 0; ZCONST (q_w пост. на Z при S!=0) нарушений: 0; UNIF (c=0,w=0: S=|im|, Br=0) нарушений: 0; BW (Σ_w S_w=2^r) нарушений: 0
+Набор значений Br (Brown-инвариант) по всем семействам: [0, 1, 2, 3, 4, 5, 6, 7]

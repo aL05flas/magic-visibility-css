@@ -1,0 +1,4 @@
+provereno instansov: 3000  s S!=0: 1970
+statistika sluchaev: {'ok': 1970, 'base': 3172, 'case_S1_0': 9, 'case_S2_0': 10, 'case_both': 2123}
+sigma raspredelenie: {0: 1540, 1: 430}
+VSE PROVERKI PROSHLI: razbienienie, rekursiya Br, delta' in {0,2,6}, Theta22.sq, |S|^2=|V||rad|
