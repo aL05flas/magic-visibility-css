@@ -435,7 +435,8 @@ AXLE 0/0/0 + независимым прямым POST; всё остальное
 Окружение (стабилизаторные состояния, операции Клиффорда и Wigner-негативность в F₂ⁿ)
 принадлежит развитой литературе:
 
-- **Дискретная теорема Хадсона** — D. Gross, *Non-negative discrete Wigner functions*,
+- **Дискретная теорема Хадсона** — D. Gross, *Hudson's theorem for finite-dimensional
+  quantum systems*,
   J. Math. Phys. 47, 122107 (2006); arXiv:quant-ph/0602001: для нечётного простого
   измерения позитивность Wigner-функции характеризует стабилизаторные состояния.
   Наша Θ29.MAIN (`wfun_nonneg_character`) — **обратная теорема Гросса на уровне фазовой
@@ -460,8 +461,9 @@ AXLE 0/0/0 + независимым прямым POST; всё остальное
 - **Контекстуальность как ресурс** — M. Howard, J. Wallman, V. Veitch, J. Emerson,
   *Contextuality supplies the 'magic' for quantum computation*, Nature 510, 351 (2014)
   (кубиты: контекстуальность необходима и достаточна для универсальности через
-  magic state); R. Raussendorf et al., *Contextuality as a resource for models of
-  quantum computation with qubits*, Phys. Rev. X 5, 021003 (2015) (rebit/QCEC-линия:
+  magic state); R. Raussendorf, J. Bermejo-Vega, E. Tyhurst, C. Okay, M. Zurel,
+  *Wigner function negativity and contextuality in quantum computation on rebits*,
+  Phys. Rev. X 5, 021003 (2015); arXiv:1409.5170 (rebit/QCEC-линия:
   фракции контекстуальности). Наша линия G3 (§6) — F₂ⁿ-аксиоматизированный
   аналог внутри одной явной CSS-модели: видимость ⟺ SN > 0 ⟺ фазовая функция —
   не характер (Θ29.A, Θ29.C).

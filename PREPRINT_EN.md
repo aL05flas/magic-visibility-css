@@ -449,7 +449,8 @@ verified by AXLE 0/0/0 + an independent direct POST; everything else is empirica
 The setting (stabilizer states, Clifford operations and Wigner negativity in F₂ⁿ for
 odd/even n) sits inside a well-developed literature:
 
-- **Discrete Hudson theorem** — D. Gross, *Non-negative discrete Wigner functions*,
+- **Discrete Hudson theorem** — D. Gross, *Hudson's theorem for finite-dimensional
+  quantum systems*,
   J. Math. Phys. 47, 122107 (2006); arXiv:quant-ph/0602001: for odd prime dimension,
   positivity of the Wigner function characterizes stabilizer (Clifford-image) states.
   Our Θ29.MAIN (`wfun_nonneg_character`) is a **converse Gross theorem at the level of
@@ -473,8 +474,9 @@ odd/even n) sits inside a well-developed literature:
 - **Contextuality as the resource** — M. Howard, J. Wallman, V. Veitch, J. Emerson,
   *Contextuality supplies the 'magic' for quantum computation*, Nature 510, 351 (2014)
   (qubits: contextuality is necessary and sufficient for magic-state universality);
-  R. Raussendorf et al., *Contextuality as a resource for models of quantum computation
-  with qubits*, Phys. Rev. X 5, 021003 (2015) (rebit/QCEC line: contextuality fractions).
+  R. Raussendorf, J. Bermejo-Vega, E. Tyhurst, C. Okay, M. Zurel, *Wigner function
+  negativity and contextuality in quantum computation on rebits*, Phys. Rev. X 5,
+  021003 (2015); arXiv:1409.5170 (rebit/QCEC line: contextuality fractions).
   Our G3 line (§6) is the F₂ⁿ-axiomatized counterpart inside one explicit CSS model:
   visibility ⟺ SN > 0 ⟺ the phase function is not a character (Θ29.A, Θ29.C).
 - **Mod-theories of diagonal gates on CSS codes** — N. Rengaswamy, R. Calderbank,
